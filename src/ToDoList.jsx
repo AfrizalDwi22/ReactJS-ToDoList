@@ -1,9 +1,24 @@
-import React, {useState} from 'react'
+import React, {useState} from 'react';
+import { useEffect } from 'react';
+
 
 function ToDoList() {
 
-    const [tasks, setTasks] = useState([]);
+    const [tasks, setTasks] = useState(() => {
+        return JSON.parse(localStorage.getItem('dataToDoList')) || [];
+    });
+
     const [newTask, setNewTask] = useState('');
+    
+    useEffect(() => {
+        localStorage.setItem(
+            'dataToDoList',
+            JSON.stringify(tasks)
+        );
+    }, [tasks]);
+
+    // const [tasks, setTasks] = useState([]);
+    // const [newTask, setNewTask] = useState('');
 
     function handleInputChange(event) {
         setNewTask(event.target.value);
